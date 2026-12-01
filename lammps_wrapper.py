@@ -77,8 +77,12 @@ def lammps_topology(lmp, substrate_file, ff_file, sub_an_list, ada_an_list,
         topology+=f"""pair_style mliap unified {ff_file} 0
         pair_coeff * * {type_names_string}
         """
-    elif ff_style=='symmetrix' :
+    elif ff_style=='symmetrix' or ff_style=='symmetrix-f64' :
         topology+=f"""pair_style symmetrix/mace
+        pair_coeff * * {ff_file} {type_names_string}
+        """
+    elif ff_style=='symmetrix-f32' :
+        topology+=f"""pair_style symmetrix/mace/float32
         pair_coeff * * {ff_file} {type_names_string}
         """
     elif ff_style=='nep' :
