@@ -38,7 +38,7 @@ cmake \
     -D Kokkos_ENABLE_OPENMP=on \
     -D Kokkos_ARCH_SPR=on \
     -D Kokkos_ARCH_AMPERE86=on \
-    -D Kokkos_PREC=mixed \
+    -D KOKKOS_PREC=mixed \
     -D Kokkos_ENABLE_SERIAL=on \
     -D Kokkos_ENABLE_AGGRESSIVE_VECTORIZATION=on \
     -D FFT_KOKKOS=CUFFT \
