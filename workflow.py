@@ -56,7 +56,7 @@ if idproc==0 :
     type_list = np.arange(na_sub+1,na_sub+na_ada+1)
     atype_vec = gen_atype_vector(type_list,frac_list,Na)
     vx, vy, vz, vabs = velocity_per_type(Ed,m,Na,type_list,atype_vec,kTg,nc,mg)
-    xr, yr = plane_uniform(0,125.55,0,125.55,Na)
+    xr, yr = plane_uniform(xlowi,xuppi,ylowi,yuppi,Na)
 else :
     atype_vec = np.empty(Na,dtype=int)
     vx = np.empty(Na,dtype=np.float64)
