@@ -1,0 +1,10 @@
+name: kmc
+
+channels:
+
+  - conda-forge
+
+dependencies:
+
+  - python=3.13.5
+
