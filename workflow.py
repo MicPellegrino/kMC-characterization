@@ -108,7 +108,7 @@ lmp_wrap.lammps_md(lmp, T)
 lmp_wrap.lammps_inflow(lmp, xlowi, xuppi, ylowi, yuppi, zlowi, zuppi)
 
 # Simulation of the actual coating process
-lmp_wrap.lammps_coat(lmp, Na, atype_vec, xr, yr, vabs, zgen=45)
+lmp_wrap.lammps_coat(lmp, Na, atype_vec, xr, yr, vabs, zgen=0.5*(zlowi+zuppi))
 
 # Saving after
 lmp.command("write_data collisions_post.data")
