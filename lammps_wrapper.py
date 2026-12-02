@@ -156,5 +156,7 @@ def lammps_coat(lmp, Na, atype_vec, xr, yr, vabs, zgen,
         print(f"#####")
         lmp.command(f"create_atoms {atype_vec[n]} single {xr[n]} {yr[n]} {zgen} group adatoms")
         lmp.command("run 0 post no")
-        lmp.command(f"velocity newatom set 0.0 0.0 {-vabs[n]}")
+        # lmp.command(f"velocity newatom set 0.0 0.0 {-vabs[n]}")
+        # Fix due to Kokkos messing up with groups
+        lmp.command(f"set group newatom vx 0.0 vy 0.0 vz {-vabs[n]}")
         lmp.command(f"run {nrun}")
