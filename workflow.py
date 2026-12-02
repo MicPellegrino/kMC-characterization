@@ -102,6 +102,8 @@ lmp_energy_min(lmp)
 lmp_wrap.lammps_dump(lmp)
 
 # Molecular Dynamics fixes
+# TODO: perform substrate relaxation first, so that PVD happends
+#       after the substarte has beed equilibrated
 lmp_wrap.lammps_md(lmp, T)
 
 # Defining inflow region
