@@ -86,7 +86,7 @@ def lammps_topology(lmp, substrate_file, ff_file, sub_an_list, ada_an_list,
         pair_coeff * * {ff_file} {type_names_string}
         """
     elif ff_style=='nep' :
-        topology+=f"""pair_style matpl/nep/kk {ffname}
+        topology+=f"""pair_style matpl/nep/kk {ff_file}
         pair_coeff * * {type_names_string}
         """
 
