@@ -108,8 +108,10 @@ def lammps_freeze(lmp, xlow, xupp, ylow, yupp, zlow, zupp) :
     """
     lmp.commands_string(freeze)
 
+# TODO: separate ave/fix and output both temperature and energy for both groups (adatoms and substrate)
+
 def lammps_dump(lmp, 
-    sub_traj='substrate.dcd', coll_traj='collisions.dump', coarse_traj='coarse.dump', 
+    output_folder='.', sub_traj='substrate.dcd', coll_traj='collisions.dump', coarse_traj='coarse.dump', 
     tout=125, ndump=25, nevery=25, nrepeat=10, nfreq=250, ndump_coarse=5000) :
 
     """ Defining the output observables and trajectories """
@@ -120,10 +122,10 @@ def lammps_dump(lmp,
     thermo {tout}
     thermo_style custom step v_pea_avg pe temp lx ly lz press
     variable dummyMol atom "gmask(substrate)+2.0*gmask(adatoms)+3.0*gmask(frozen)"
-    dump myDcd substrate dcd {ndump} {sub_traj}
-    dump myDump adatoms custom {ndump} {coll_traj} id type x y z xu yu zu vx vy vz v_dummyMol
-    dump myDumpCoarse all custom {ndump_coarse} {coarse_traj} id type x y z xu yu zu vx vy vz v_dummyMol
-    fix avePe adatoms ave/time {nevery} {nrepeat} {nfreq} v_pea_avg ave one file pe.dat
+    dump myDcd substrate dcd {ndump} {output_folder}/{sub_traj}
+    dump myDump adatoms custom {ndump} {output_folder}/{coll_traj} id type x y z xu yu zu vx vy vz v_dummyMol
+    dump myDumpCoarse all custom {ndump_coarse} {output_folder}/{coarse_traj} id type x y z xu yu zu vx vy vz v_dummyMol
+    fix avePe adatoms ave/time {nevery} {nrepeat} {nfreq} v_pea_avg ave one file {output_folder}/pe.dat
     """
     lmp.commands_string(output_definitions)
 

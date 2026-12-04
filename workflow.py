@@ -51,12 +51,16 @@ mg = params["mg"]
 # Thermal energy of the gas
 kTg = Tg*BOLTZMANN_EV
 
+# Output folder (TODO: make it an imput)
+output_folder="output"
+
 # Arrays containing the initial velocities and positions of PVD atoms.
 if idproc==0 :
     type_list = np.arange(na_sub+1,na_sub+na_ada+1)
     atype_vec = gen_atype_vector(type_list,frac_list,Na)
     vx, vy, vz, vabs = velocity_per_type(Ed,m,Na,type_list,atype_vec,kTg,nc,mg)
     xr, yr = plane_uniform(xlowi,xuppi,ylowi,yuppi,Na)
+    os.system(f"mkdir -p {output_folder}")
 else :
     atype_vec = np.empty(Na,dtype=int)
     vx = np.empty(Na,dtype=np.float64)
@@ -72,7 +76,6 @@ comm.Bcast(vabs, root=0)
 comm.Bcast(xr, root=0)
 comm.Bcast(yr, root=0)
 comm.Bcast(atype_vec, root=0)
-
 
 # LAMMPS 'cmdargs' is passed as input when calling the script from the cmd line
 lmp_cmdargs = ' '.join(sys.argv[1:])
@@ -93,13 +96,13 @@ lmp_wrap.lammps_topology(lmp, substrate_file, ff_file, sub_an_list, ada_an_list,
 lmp_wrap.lammps_freeze(lmp, xlowf, xuppf, ylowf, yuppf, zlowf, zuppf)
 
 # Saving pre
-lmp.command("write_data collisions_pre.data")
+lmp.command(f"write_data {output_folder}/collisions_pre.data")
 
 # Energy minimization (TODO: add a conditional in the input file)
 lmp_energy_min(lmp)
 
 # Defining LAMMPS output
-lmp_wrap.lammps_dump(lmp)
+lmp_wrap.lammps_dump(lmp, output_folder=output_folder)
 
 # Molecular Dynamics fixes
 # TODO: perform substrate relaxation first, so that PVD happends
@@ -113,7 +116,7 @@ lmp_wrap.lammps_inflow(lmp, xlowi, xuppi, ylowi, yuppi, zlowi, zuppi)
 lmp_wrap.lammps_coat(lmp, Na, atype_vec, xr, yr, vabs, zgen=0.5*(zlowi+zuppi))
 
 # Saving after
-lmp.command("write_data collisions_post.data")
+lmp.command(f"write_data {output_folder}/collisions_post.data")
 
 lmp.close()
 if lmp_build.has_kokkos_cuda_support :
