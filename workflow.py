@@ -1,3 +1,5 @@
+# TODO: not great for HPC, think of workaround
+import os
 import lammps
 import lammps.mliap
 import lammps_wrapper as lmp_wrap
