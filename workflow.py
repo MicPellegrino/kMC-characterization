@@ -98,7 +98,7 @@ lmp_wrap.lammps_topology(lmp, substrate_file, ff_file, sub_an_list, ada_an_list,
 lmp_wrap.lammps_freeze(lmp, xlowf, xuppf, ylowf, yuppf, zlowf, zuppf)
 
 # Saving pre
-lmp.command(f"write_data {output_folder}/collisions_pre.data")
+lmp.command(f"write_data {output_folder}/collisions_pre.data nocoeff")
 
 # Energy minimization (TODO: add a conditional in the input file)
 lmp_energy_min(lmp)
@@ -118,7 +118,7 @@ lmp_wrap.lammps_inflow(lmp, xlowi, xuppi, ylowi, yuppi, zlowi, zuppi)
 lmp_wrap.lammps_coat(lmp, Na, atype_vec, xr, yr, vabs, zgen=0.5*(zlowi+zuppi))
 
 # Saving after
-lmp.command(f"write_data {output_folder}/collisions_post.data")
+lmp.command(f"write_data {output_folder}/collisions_post.data nocoeff")
 
 lmp.close()
 if lmp_build.has_kokkos_cuda_support :
